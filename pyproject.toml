@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "raqib"
+version = "0.1.0"
+description = "Find personal data in your databases and files, and measure compliance with Saudi PDPL, NCA ECC and PCI DSS."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Riyadh Alotaibi" }]
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.27", "sqlalchemy>=2.0"]
+keywords = ["pii", "privacy", "pdpl", "nca", "compliance", "data-discovery", "security", "saudi"]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+mysql = ["pymysql>=1.1"]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+raqib = "raqib.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/RiyadhAlotaibi/Raqib"
+
+[tool.setuptools.packages.find]
+include = ["raqib*"]
+
+[tool.setuptools.package-data]
+raqib = ["static/*"]

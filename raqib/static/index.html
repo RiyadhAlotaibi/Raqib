@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Riyadh Alotaibi">
+<!-- Raqib. Copyright (c) 2026 Riyadh Alotaibi. MIT License. https://github.com/RiyadhAlotaibi/Raqib -->
+<title>Raqib | Personal data and compliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #040705; --bg2: #070c09; --glass: rgba(16, 26, 20, .62); --glass2: rgba(22, 36, 28, .55);
+    --line: rgba(200, 245, 138, .09); --line2: rgba(200, 245, 138, .16);
+    --text: #eef5ee; --muted: #8a9a8f; --dim: #5d6b62;
+    --lime: #c8f58a; --teal: #22c9a0; --deep: #0f3b2c;
+    --crit: #ff7a6b; --high: #ffc861; --med: #22c9a0; --low: #7d8a82;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", Consolas, monospace;
+  }
+  [dir="rtl"] { --sans: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; --display: "IBM Plex Sans Arabic", "Space Grotesk", sans-serif; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--text); font: 14.5px/1.55 var(--sans); background: var(--bg); min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -2;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(200,245,138,.11), transparent 62%),
+      radial-gradient(800px 600px at 95% 8%, rgba(34,201,160,.10), transparent 60%),
+      radial-gradient(1000px 700px at 50% 120%, rgba(34,201,160,.07), transparent 60%), var(--bg); }
+  body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(rgba(200,245,138,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(200,245,138,.035) 1px, transparent 1px);
+    background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%); }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px) saturate(140%); background: rgba(4,7,5,.72); border-bottom: 1px solid var(--line); }
+  .topbar { max-width: 1320px; margin: 0 auto; padding: 14px 28px; display: flex; align-items: center; gap: 22px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .brand .word { font: 700 19px/1 var(--display); letter-spacing: 5px; }
+  .brand .word b { background: linear-gradient(120deg, var(--lime), var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand .ar { display: block; font: 500 11px/1.2 "IBM Plex Sans Arabic", sans-serif; color: var(--muted); letter-spacing: 0; margin-top: 3px; }
+  nav { display: flex; gap: 4px; margin-inline-start: 18px; }
+  nav a { color: var(--muted); text-decoration: none; padding: 7px 13px; border-radius: 99px; font-size: 13px; transition: .2s; }
+  nav a:hover { color: var(--text); background: rgba(200,245,138,.06); }
+  .spacer { flex: 1; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); background: rgba(200,245,138,.04); color: var(--text);
+         padding: 9px 15px; border-radius: 11px; font: 500 13px var(--sans); cursor: pointer; text-decoration: none; transition: .2s; white-space: nowrap; }
+  .btn:hover { border-color: rgba(200,245,138,.4); background: rgba(200,245,138,.08); }
+  .btn.primary { background: linear-gradient(120deg, var(--lime), var(--teal)); color: #04130b; border: 0; font-weight: 700; box-shadow: 0 8px 30px -8px rgba(200,245,138,.45); }
+  .btn.primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn:disabled { opacity: .55; cursor: progress; }
+  .lang { font-family: "IBM Plex Sans Arabic", var(--sans); min-width: 44px; justify-content: center; }
+
+  section { scroll-margin-top: 90px; }
+  main { max-width: 1320px; margin: 0 auto; padding: 30px 28px 40px; display: grid; gap: 22px; }
+  .glass { background: linear-gradient(180deg, var(--glass), rgba(10,17,13,.55)); border: 1px solid var(--line); border-radius: 22px;
+           box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 30px 60px -30px rgba(0,0,0,.6); backdrop-filter: blur(10px); }
+  .pad { padding: 24px 26px; }
+  h2 { font: 600 12px/1 var(--display); letter-spacing: 2.2px; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+  [dir="rtl"] h2 { letter-spacing: 0; font-size: 13.5px; }
+  h2 .n { color: var(--lime); font-family: var(--mono); letter-spacing: 0; }
+  .eyebrow { font: 600 11px var(--display); letter-spacing: 3px; text-transform: uppercase; color: var(--lime); }
+  [dir="rtl"] .eyebrow { letter-spacing: 0; font-size: 13px; }
+
+  /* Scan bar */
+  .scan { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; padding: 14px; align-items: center; }
+  .scan input { width: 100%; background: rgba(0,0,0,.35); border: 1px solid var(--line2); color: var(--text); border-radius: 12px; padding: 12px 15px; font: 13.5px var(--mono); outline: none; transition: .2s; }
+  .scan input:focus { border-color: rgba(200,245,138,.5); box-shadow: 0 0 0 4px rgba(200,245,138,.08); }
+  [dir="rtl"] .scan input { font-family: var(--sans); }
+  .scan input::placeholder { color: var(--dim); }
+  #msg { color: var(--crit); font-size: 13px; min-height: 0; }
+  #msg:empty { display: none; }
+
+  /* Hero (empty state) */
+  .hero { padding: 70px 40px; text-align: center; position: relative; overflow: hidden; }
+  .hero h1 { font: 600 clamp(32px, 4.6vw, 58px)/1.08 var(--display); margin: 18px auto 16px; max-width: 900px; letter-spacing: -1.5px; }
+  [dir="rtl"] .hero h1 { letter-spacing: 0; line-height: 1.35; }
+  .hero h1 em { font-style: normal; background: linear-gradient(120deg, var(--lime), var(--teal)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 30px; font-size: 16px; }
+  .hero .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .chip { border: 1px solid var(--line2); border-radius: 99px; padding: 6px 13px; font-size: 12px; color: var(--muted); background: rgba(200,245,138,.03); }
+
+  /* Overview */
+  .overview { display: grid; grid-template-columns: 340px 1fr; gap: 22px; }
+  .score { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+  .score::before { content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(200,245,138,.12), transparent 65%); top: -40px; }
+  .ring { position: relative; width: 220px; height: 220px; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring .val { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring .num { font: 600 64px/1 var(--display); letter-spacing: -2px; }
+  .ring .of { color: var(--muted); font-size: 12px; margin-top: 6px; letter-spacing: 1px; }
+  .grade { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 99px; border: 1px solid var(--line2); font-weight: 600; }
+  .grade b { font: 700 18px var(--display); color: var(--lime); }
+  .verdict { color: var(--muted); font-size: 13px; margin-top: 12px; max-width: 260px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi { padding: 18px 20px; border-radius: 16px; background: var(--glass2); border: 1px solid var(--line); }
+  .kpi .v { font: 600 32px/1.1 var(--display); letter-spacing: -.5px; }
+  .kpi .l { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  .kpi.alert .v { color: var(--crit); }
+  .right { display: grid; gap: 22px; grid-template-rows: auto 1fr; }
+  .fw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .fwc { padding: 18px 20px; border-radius: 16px; background: var(--glass2); border: 1px solid var(--line); }
+  .fwc .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .fwc .name { font: 600 15px var(--display); }
+  .fwc .pct { font: 600 24px var(--display); color: var(--lime); }
+  .fwc .sub { color: var(--muted); font-size: 12px; margin: 2px 0 12px; }
+  .meter { height: 6px; border-radius: 9px; background: rgba(255,255,255,.06); overflow: hidden; display: flex; }
+  .meter i { display: block; height: 100%; }
+  .meter .p { background: linear-gradient(90deg, var(--lime), var(--teal)); }
+  .meter .f { background: var(--crit); opacity: .85; }
+  .meter .m { background: rgba(255,255,255,.12); }
+  .legend { display: flex; gap: 12px; margin-top: 10px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 3px; margin-inline-end: 6px; }
+  .legend .p::before { background: var(--lime); } .legend .f::before { background: var(--crit); } .legend .m::before { background: rgba(255,255,255,.2); } .legend .e::before { border: 1.5px dashed var(--lime); background: transparent; }
+
+  .sevs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sv { padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.18); display: flex; align-items: baseline; justify-content: space-between; }
+  .sv b { font: 600 28px var(--display); }
+  .sv span { color: var(--muted); font-size: 12.5px; }
+  .sv.critical b { color: var(--crit); } .sv.high b { color: var(--high); } .sv.medium b { color: var(--teal); } .sv.low b { color: var(--low); }
+  .sv.zero b { color: var(--dim); }
+  /* Inventory */
+  .two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: start; }
+  .inv { display: grid; gap: 12px; }
+  .inv .row { display: grid; grid-template-columns: 170px 1fr 86px; gap: 14px; align-items: center; font-size: 13px; }
+  .inv .lab { display: flex; align-items: center; gap: 9px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .dot.critical { background: var(--crit); box-shadow: 0 0 10px var(--crit); } .dot.sensitive { background: var(--high); } .dot.personal { background: var(--teal); }
+  .inv .bar { height: 8px; background: rgba(255,255,255,.05); border-radius: 9px; overflow: hidden; }
+  .inv .bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, var(--teal), var(--lime)); width: 0; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+  .inv .cnt { text-align: end; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  /* Findings */
+  .finds { display: grid; gap: 12px; }
+  .find { border: 1px solid var(--line); border-radius: 16px; background: var(--glass2); overflow: hidden; transition: .2s; }
+  .find:hover { border-color: var(--line2); }
+  .find summary { list-style: none; cursor: pointer; padding: 16px 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+  .find summary::-webkit-details-marker { display: none; }
+  .sev { font: 700 10.5px var(--display); letter-spacing: 1.3px; text-transform: uppercase; padding: 5px 10px; border-radius: 8px; min-width: 76px; text-align: center; }
+  [dir="rtl"] .sev { letter-spacing: 0; font-size: 12px; }
+  .sev.critical { color: var(--crit); background: rgba(255,122,107,.1); border: 1px solid rgba(255,122,107,.25); }
+  .sev.high { color: var(--high); background: rgba(255,200,97,.08); border: 1px solid rgba(255,200,97,.22); }
+  .sev.medium { color: var(--teal); background: rgba(34,201,160,.08); border: 1px solid rgba(34,201,160,.22); }
+  .sev.low { color: var(--low); border: 1px solid var(--line2); }
+  .find .t { font-weight: 600; font-size: 15px; }
+  .find .meta { color: var(--muted); font-size: 12px; font-family: var(--mono); }
+  [dir="rtl"] .find .meta { font-family: var(--sans); }
+  .find .body { padding: 0 20px 20px; display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .find .why { color: #c6d3c9; }
+  .ev { background: rgba(0,0,0,.32); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: 12px/1.7 var(--mono); color: #b9c9bd; direction: ltr; text-align: left; overflow-x: auto; }
+  .fix { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: linear-gradient(90deg, rgba(200,245,138,.08), rgba(34,201,160,.03)); border: 1px solid rgba(200,245,138,.18); }
+  .fix b { color: var(--lime); white-space: nowrap; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font: 500 11px var(--mono); padding: 3px 9px; border-radius: 7px; border: 1px solid var(--line2); color: var(--muted); direction: ltr; }
+  .chev { color: var(--muted); transition: .25s; }
+  details[open] .chev { transform: rotate(180deg); }
+  .clean { text-align: center; padding: 40px; color: var(--muted); }
+
+  /* Data map */
+  .map { overflow-x: auto; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+  th { text-align: start; color: var(--muted); font-weight: 500; font-size: 11.5px; padding: 0 10px 12px; white-space: nowrap; }
+  td { padding: 11px 10px; border-top: 1px solid var(--line); vertical-align: middle; }
+  td.ds { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; direction: ltr; text-align: start; }
+  td.num { font-family: var(--mono); color: var(--muted); text-align: end; }
+  .cell { width: 26px; height: 26px; border-radius: 8px; margin: auto; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.03); }
+  .cell.on { background: linear-gradient(135deg, var(--lime), var(--teal)); box-shadow: 0 0 16px -2px rgba(200,245,138,.55); border: 0; }
+  .cell.embedded { background: transparent; border: 1.5px dashed var(--lime); }
+  th.cat { writing-mode: vertical-rl; transform: rotate(180deg); height: 120px; text-align: start; padding-bottom: 10px; }
+  [dir="rtl"] th.cat { transform: none; }
+  .kind { font-size: 10.5px; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,.05); color: var(--muted); }
+
+  /* Controls */
+  .ctl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .ctl-col h3 { margin: 0 0 12px; font: 600 15px var(--display); display: flex; justify-content: space-between; }
+  .ctl { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .ctl .ref { font: 500 11px var(--mono); color: var(--dim); display: block; direction: ltr; text-align: start; }
+  .st { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+  .st.pass { color: #04130b; background: var(--lime); }
+  .st.fail { color: var(--crit); background: rgba(255,122,107,.1); border: 1px solid rgba(255,122,107,.3); }
+  .st.manual { color: var(--muted); border: 1px solid var(--line2); }
+  .note { color: var(--dim); font-size: 12px; margin-top: 16px; }
+
+  footer { text-align: center; color: var(--dim); font-size: 12.5px; padding: 10px 20px 40px; }
+  footer a { color: var(--lime); text-decoration: none; }
+  .hidden { display: none !important; }
+  .fade { animation: fade .6s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+  .spin { width: 14px; height: 14px; border: 2px solid rgba(4,19,11,.3); border-top-color: #04130b; border-radius: 50%; animation: rot .8s linear infinite; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  @media (max-width: 1100px) { .overview, .two, .ctl-grid { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } .fw { grid-template-columns: 1fr; } nav { display: none; } }
+  @media print { header, .scan, .noprint { display: none !important; } body { background: #040705; -webkit-print-color-adjust: exact; print-color-adjust: exact; } details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <a class="brand" href="#top">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f58a"/><stop offset="1" stop-color="#22c9a0"/></linearGradient></defs>
+        <path d="M20 2.5 35 9v10.5C35 28.6 28.7 35.5 20 37.5 11.3 35.5 5 28.6 5 19.5V9Z" fill="none" stroke="url(#lg)" stroke-width="2"/>
+        <path d="M10.5 20c2.6-4.4 5.8-6.5 9.5-6.5s6.9 2.1 9.5 6.5c-2.6 4.4-5.8 6.5-9.5 6.5s-6.9-2.1-9.5-6.5Z" fill="none" stroke="url(#lg)" stroke-width="1.8"/>
+        <circle cx="20" cy="20" r="3.2" fill="url(#lg)"/>
+      </svg>
+      <div><span class="word"><b>RAQIB</b></span><span class="ar">رقيب</span></div>
+    </a>
+    <nav class="noprint" id="nav">
+      <a href="#overview" data-i18n="nav_overview">Overview</a>
+      <a href="#findings" data-i18n="nav_findings">Findings</a>
+      <a href="#datamap" data-i18n="nav_map">Data map</a>
+      <a href="#controls" data-i18n="nav_controls">Controls</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="btn lang" id="lang">ع</button>
+    <a class="btn hidden" id="export" href="/report.html" data-i18n="export">Export report</a>
+    <button class="btn hidden" id="print" data-i18n="print">Print / PDF</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="glass scan" id="scanbar">
+    <input id="targets" spellcheck="false" autocomplete="off" data-i18n-ph="placeholder" placeholder="postgresql://user@host/db,  ./customers.db,  ./exports">
+    <button class="btn" id="demo" data-i18n="demo">Run demo</button>
+    <button class="btn primary" id="go"><span data-i18n="scan">Scan</span></button>
+  </section>
+  <div id="msg"></div>
+
+  <section class="glass hero fade" id="empty">
+    <div class="eyebrow" data-i18n="eyebrow">PDPL  /  NCA ECC  /  PCI DSS</div>
+    <h1 data-i18n-html="headline">Know where your <em>personal data</em> lives, and how exposed it is.</h1>
+    <p data-i18n="sub">Raqib scans your databases, exports and logs, finds national IDs, IBANs, cards, health records and more, then measures your compliance and tells you exactly what to fix.</p>
+    <div class="row"><button class="btn primary" id="demo2" data-i18n="demo_cta">See it on a demo company</button></div>
+    <div class="chips">
+      <span class="chip" data-i18n="c1">Saudi ID and Iqama validation</span><span class="chip" data-i18n="c2">IBAN mod-97</span>
+      <span class="chip" data-i18n="c3">Card Luhn check</span><span class="chip" data-i18n="c4">Arabic and English column names</span>
+      <span class="chip" data-i18n="c5">Values never leave your machine</span>
+    </div>
+  </section>
+
+  <div id="results" class="hidden" style="display:grid; gap:22px">
+    <section class="overview fade" id="overview">
+      <div class="glass pad score">
+        <div class="eyebrow" data-i18n="score_t">Privacy posture</div>
+        <div class="ring" style="margin-top:18px">
+          <svg width="220" height="220" viewBox="0 0 220 220">
+            <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f58a"/><stop offset="1" stop-color="#22c9a0"/></linearGradient></defs>
+            <circle cx="110" cy="110" r="94" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="14"/>
+            <circle id="arc" cx="110" cy="110" r="94" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="590.6" style="transition: stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 0 10px rgba(200,245,138,.45))"/>
+          </svg>
+          <div class="val"><div class="num" id="score">0</div><div class="of" data-i18n="of100">OUT OF 100</div></div>
+        </div>
+        <div class="grade"><span data-i18n="grade">Grade</span> <b id="grade">-</b></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <div class="right">
+        <div class="kpis" id="kpis"></div>
+        <div class="glass pad">
+          <h2 data-i18n="frameworks">Framework compliance</h2>
+          <div class="fw" id="fw"></div>
+          <h2 style="margin-top:26px" data-i18n="by_sev">Findings by severity</h2>
+          <div class="sevs" id="sevs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two fade">
+      <div class="glass pad"><h2><span data-i18n="inventory">Personal data inventory</span></h2><div class="inv" id="inv"></div></div>
+      <div class="glass pad" id="findings"><h2><span data-i18n="findings">Findings</span> <span class="n" id="fcount"></span></h2><div class="finds" id="finds"></div></div>
+    </section>
+
+    <section class="glass pad fade" id="datamap">
+      <h2><span data-i18n="map">Data map</span> <span class="n" id="mcount"></span></h2>
+      <div class="map"><table id="maptable"></table></div>
+      <div class="legend" style="margin-top:14px"><span class="p" data-i18n="leg_col">Column holds this data</span><span class="e" data-i18n="leg_text">Found inside free text</span></div>
+    </section>
+
+    <section class="glass pad fade" id="controls">
+      <h2 data-i18n="controls">Controls</h2>
+      <div class="ctl-grid" id="ctl"></div>
+      <div class="note" data-i18n="disclaimer">Mapping to PDPL, NCA ECC and PCI DSS is guidance to prioritise work. It is not legal advice and does not replace a formal assessment.</div>
+    </section>
+    <div class="note" id="scaninfo" style="text-align:center"></div>
+  </div>
+</main>
+<footer>Raqib, <span data-i18n="built">built by</span> <a href="https://github.com/RiyadhAlotaibi" target="_blank" rel="noopener">Riyadh Alotaibi</a>. &copy; 2026 Riyadh Alotaibi. <span data-i18n="mit">Released under the MIT License.</span></footer>
+<!--RAQIB_DATA-->
+<script>
+const I18N = {
+  en: {
+    nav_overview: "Overview", nav_findings: "Findings", nav_map: "Data map", nav_controls: "Controls",
+    export: "Export report", print: "Print / PDF", demo: "Run demo", scan: "Scan", scanning: "Scanning",
+    placeholder: "postgresql://user@host/db,  ./customers.db,  ./exports",
+    eyebrow: "PDPL  /  NCA ECC  /  PCI DSS",
+    headline: "Know where your <em>personal data</em> lives, and how exposed it is.",
+    sub: "Raqib scans your databases, exports and logs, finds national IDs, IBANs, cards, health records and more, then measures your compliance and tells you exactly what to fix.",
+    demo_cta: "See it on a demo company", c1: "Saudi ID and Iqama validation", c2: "IBAN mod-97", c3: "Card Luhn check",
+    c4: "Arabic and English column names", c5: "Values never leave your machine",
+    score_t: "Privacy posture", of100: "OUT OF 100", grade: "Grade", frameworks: "Framework compliance", by_sev: "Findings by severity",
+    inventory: "Personal data inventory", findings: "Findings", map: "Data map", controls: "Controls",
+    leg_col: "Column holds this data", leg_text: "Found inside free text",
+    disclaimer: "Mapping to PDPL, NCA ECC and PCI DSS is guidance to prioritise work. It is not legal advice and does not replace a formal assessment.",
+    built: "built by", mit: "Released under the MIT License.",
+    k_cols: "personal data columns", k_records: "records with personal data", k_ds: "datasets hold personal data", k_crit: "critical findings",
+    of: "of", pass: "Pass", fail: "Fail", manual: "Manual", automated: "of automated controls pass",
+    columns: "columns", records: "records", why: "Why it matters", fix: "Fix", evidence: "Evidence", affected: "records affected",
+    dataset: "Dataset", rows: "Rows", none_found: "No findings. Nothing exposed in what was scanned.",
+    v_A: "Strong. Keep monitoring as data grows.", v_B: "Good, with a few gaps to close.", v_C: "Moderate exposure. Several issues need owners.",
+    v_D: "High exposure. Fix critical findings first.", v_F: "Critical exposure. Personal data is at real risk.",
+    scaninfo: (r) => `Scanned ${r.summary.datasets} datasets and ${r.summary.columns} columns in ${r.duration_ms} ms. Sample ${r.settings.sample} rows per table, retention ${r.settings.retention_years} years. Values are shown redacted.`,
+    sev: { critical: "Critical", high: "High", medium: "Medium", low: "Low" },
+  },
+  ar: {
+    nav_overview: "نظرة عامة", nav_findings: "الملاحظات", nav_map: "خريطة البيانات", nav_controls: "الضوابط",
+    export: "تصدير التقرير", print: "طباعة / PDF", demo: "تجربة", scan: "افحص", scanning: "جاري الفحص",
+    placeholder: "رابط قاعدة بيانات، أو ملف ‎.db، أو مجلد ملفات",
+    eyebrow: "نظام حماية البيانات الشخصية  /  ضوابط الهيئة الوطنية للأمن السيبراني  /  PCI DSS",
+    headline: "اعرف وين <em>بياناتك الشخصية</em>، وكم هي مكشوفة.",
+    sub: "رقيب يفحص قواعد البيانات وملفات التصدير والسجلات، ويكتشف أرقام الهوية والآيبان والبطاقات والبيانات الصحية وغيرها، ثم يقيس امتثالك ويحدد لك بالضبط وش لازم يتصلح.",
+    demo_cta: "شاهده على شركة تجريبية", c1: "تحقق من الهوية والإقامة", c2: "تحقق الآيبان", c3: "تحقق البطاقات (Luhn)",
+    c4: "أسماء أعمدة عربية وإنجليزية", c5: "البيانات ما تطلع من جهازك",
+    score_t: "وضع الخصوصية", of100: "من 100", grade: "التقييم", frameworks: "الامتثال للأطر التنظيمية", by_sev: "الملاحظات حسب الخطورة",
+    inventory: "جرد البيانات الشخصية", findings: "الملاحظات", map: "خريطة البيانات", controls: "الضوابط",
+    leg_col: "العمود يحتوي هذا النوع", leg_text: "موجود داخل نص حر",
+    disclaimer: "ربط النتائج بنظام حماية البيانات الشخصية وضوابط الهيئة وPCI DSS إرشادي لترتيب الأولويات، وليس استشارة قانونية ولا يغني عن تقييم رسمي.",
+    built: "من تطوير", mit: "مرخّص بموجب رخصة MIT.",
+    k_cols: "عمود فيه بيانات شخصية", k_records: "سجل فيه بيانات شخصية", k_ds: "مصدر بيانات فيه بيانات شخصية", k_crit: "ملاحظات حرجة",
+    of: "من", pass: "مستوفى", fail: "غير مستوفى", manual: "يدوي", automated: "من الضوابط الآلية مستوفاة",
+    columns: "عمود", records: "سجل", why: "ليش مهم", fix: "الحل", evidence: "الدليل", affected: "سجل متأثر",
+    dataset: "مصدر البيانات", rows: "السجلات", none_found: "ما فيه ملاحظات. ما فيه شيء مكشوف في اللي تم فحصه.",
+    v_A: "ممتاز. استمر بالمراقبة مع نمو البيانات.", v_B: "جيد، مع فجوات بسيطة لازم تنسد.", v_C: "انكشاف متوسط. فيه ملاحظات تحتاج مسؤول.",
+    v_D: "انكشاف عالي. ابدأ بالملاحظات الحرجة.", v_F: "انكشاف حرج. البيانات الشخصية في خطر فعلي.",
+    scaninfo: (r) => `تم فحص ${r.summary.datasets} مصدر و${r.summary.columns} عمود خلال ${r.duration_ms} ملي ثانية. عينة ${r.settings.sample} سجل لكل جدول، ومدة الاحتفاظ ${r.settings.retention_years} سنوات. القيم تظهر مقنّعة.`,
+    sev: { critical: "حرج", high: "عالي", medium: "متوسط", low: "منخفض" },
+  },
+};
+const ORDER_GROUPS = ["identity", "financial", "sensitive", "credential", "contact", "online"];
+const $ = (id) => document.getElementById(id);
+let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("raqib-lang") || "en";
+if (!I18N[lang]) lang = "en";
+let data = null;
+const embedded = document.getElementById("raqib-data");
+
+function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+const t = (k) => I18N[lang][k];
+const fmt = (n) => Number(n).toLocaleString("en-US");
+const L = (obj, key) => (lang === "ar" && obj[key + "_ar"]) ? obj[key + "_ar"] : obj[key];
+
+function applyLang() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  $("lang").textContent = lang === "ar" ? "EN" : "ع";
+  document.querySelectorAll("[data-i18n]").forEach((e) => { const v = t(e.dataset.i18n); if (typeof v === "string") e.textContent = v; });
+  document.querySelectorAll("[data-i18n-ph]").forEach((e) => (e.placeholder = t(e.dataset.i18nPh)));
+  document.querySelectorAll("[data-i18n-html]").forEach((e) => {
+    // Only our own fixed strings, which contain a single <em> for emphasis.
+    const parts = t(e.dataset.i18nHtml).split(/<\/?em>/); e.replaceChildren(document.createTextNode(parts[0]), h("em", "", parts[1]), document.createTextNode(parts[2] || ""));
+  });
+  if (data) render(data, false);
+}
+
+function countUp(el, to, ms = 1200) {
+  const start = performance.now();
+  const step = (now) => { const p = Math.min(1, (now - start) / ms); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+function render(r, animate = true) {
+  data = r;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) animate = false;
+  $("empty").classList.add("hidden"); $("results").classList.remove("hidden");
+  const a = r.assessment, s = r.summary;
+  // Score
+  if (animate) countUp($("score"), a.score); else $("score").textContent = fmt(a.score);
+  requestAnimationFrame(() => ($("arc").style.strokeDashoffset = 590.6 * (1 - a.score / 100)));
+  $("grade").textContent = a.grade; $("verdict").textContent = t("v_" + a.grade);
+  // KPIs
+  const kpis = [[s.pii_columns, t("k_cols")], [s.records_with_pii, t("k_records")], [`${s.pii_datasets}/${s.datasets}`, t("k_ds")], [a.by_severity.critical, t("k_crit"), a.by_severity.critical > 0]];
+  $("kpis").replaceChildren(...kpis.map(([v, l, alert]) => { const k = h("div", "kpi" + (alert ? " alert" : "")); const vv = h("div", "v"); k.append(vv, h("div", "l", l));
+    if (typeof v === "number" && animate) countUp(vv, v); else vv.textContent = typeof v === "number" ? fmt(v) : v; return k; }));
+  // Frameworks
+  $("fw").replaceChildren(...Object.entries(a.frameworks).map(([name, f]) => {
+    const total = f.pass + f.fail + f.manual, c = h("div", "fwc"), top = h("div", "top");
+    top.append(h("span", "name", name), h("span", "pct", `${f.coverage}%`));
+    const m = h("div", "meter"); [["p", f.pass], ["f", f.fail], ["m", f.manual]].forEach(([k, n]) => { const i = h("i", k); i.style.width = `${(100 * n) / total}%`; m.append(i); });
+    const lg = h("div", "legend"); lg.append(h("span", "p", `${f.pass} ${t("pass")}`), h("span", "f", `${f.fail} ${t("fail")}`), h("span", "m", `${f.manual} ${t("manual")}`));
+    c.append(top, h("div", "sub", t("automated")), m, lg); return c;
+  }));
+  $("sevs").replaceChildren(...Object.entries(a.by_severity).map(([k, n]) => { const d = h("div", `sv ${k}${n ? "" : " zero"}`); d.append(h("span", "", t("sev")[k]), h("b", "", fmt(n))); return d; }));
+  // Inventory
+  const inv = Object.entries(r.inventory), maxRec = Math.max(1, ...inv.map(([, v]) => v.records));
+  $("inv").replaceChildren(...inv.map(([k, v]) => {
+    const row = h("div", "row"), lab = h("div", "lab"); lab.append(h("span", "dot " + v.sensitivity), h("span", "", L(v, "label")));
+    const bar = h("div", "bar"), i = h("i"); bar.append(i); setTimeout(() => (i.style.width = `${Math.max(3, (100 * v.records) / maxRec)}%`), 80);
+    row.append(lab, bar, h("div", "cnt", `${fmt(v.records)}`)); row.title = `${v.columns} ${t("columns")}: ${v.datasets.join(", ")}`; return row;
+  }));
+  // Findings
+  $("fcount").textContent = r.findings.length;
+  $("finds").replaceChildren(...(r.findings.length ? r.findings.map((f, idx) => {
+    const d = h("details", "find"); if (idx === 0) d.open = true;
+    const sm = h("summary"); const mid = h("div"); mid.append(h("div", "t", L(f, "title")), h("div", "meta", f.records ? `${fmt(f.records)} ${t("affected")}` : f.controls.join("  ")));
+    sm.append(h("span", "sev " + f.severity, t("sev")[f.severity]), mid, h("span", "chev", "⌄"));
+    const body = h("div", "body"); body.append(h("div", "why", L(f, "why")));
+    const ev = h("div", "ev"); f.evidence.forEach((e) => ev.append(h("div", "", e))); body.append(ev);
+    const fix = h("div", "fix"); fix.append(h("b", "", t("fix")), h("span", "", L(f, "fix"))); body.append(fix);
+    const tags = h("div", "tags"); f.controls.forEach((c) => tags.append(h("span", "tag", c))); body.append(tags);
+    d.append(sm, body); return d;
+  }) : [h("div", "clean", t("none_found"))]));
+  // Data map
+  const cats = Object.keys(r.inventory).sort((x, y) => ORDER_GROUPS.indexOf(r.inventory[x].group) - ORDER_GROUPS.indexOf(r.inventory[y].group));
+  const tbl = $("maptable"); tbl.replaceChildren();
+  const hr = tbl.createTHead().insertRow(); hr.append(h("th", "", t("dataset")), h("th", "", ""), h("th", "", t("rows")));
+  cats.forEach((c) => hr.append(h("th", "cat", L(r.inventory[c], "label"))));
+  const tb = tbl.createTBody();
+  const shown = r.datasets.filter((d) => d.pii_columns).sort((x, y) => y.categories.length - x.categories.length);
+  $("mcount").textContent = `${shown.length}/${r.datasets.length}`;
+  shown.forEach((d) => {
+    const row = tb.insertRow(); const name = row.insertCell(); name.className = "ds"; name.textContent = d.name;
+    row.insertCell().append(h("span", "kind", d.kind));
+    const rows = row.insertCell(); rows.className = "num"; rows.textContent = fmt(d.rows);
+    cats.forEach((c) => { const cell = row.insertCell(); const col = d.columns.find((x) => x.category === c); const emb = d.columns.find((x) => x.embedded && x.embedded[c]);
+      const box = h("div", "cell" + (col ? " on" : emb ? " embedded" : "")); if (col) box.title = `${col.name}: ${col.examples.join(", ")}`; else if (emb) box.title = `${emb.name}: ${emb.embedded[c]}`; cell.append(box); });
+  });
+  // Controls
+  const byFw = {}; a.controls.forEach((c) => (byFw[c.framework] = byFw[c.framework] || []).push(c));
+  $("ctl").replaceChildren(...Object.entries(byFw).map(([fw, list]) => {
+    const col = h("div", "ctl-col"), head = h("h3"); head.append(h("span", "", fw), h("span", "tag", `${a.frameworks[fw].coverage}%`)); col.append(head);
+    list.forEach((c) => { const row = h("div", "ctl"), left = h("div"); left.append(h("span", "ref", c.ref), h("span", "", L(c, "title"))); row.append(left, h("span", "st " + c.status, t(c.status))); col.append(row); });
+    return col;
+  }));
+  $("scaninfo").textContent = t("scaninfo")(r);
+  $("export").classList.toggle("hidden", !!embedded);
+}
+
+async function call(path, body) {
+  const btns = [$("go"), $("demo"), $("demo2")]; btns.forEach((b) => (b.disabled = true));
+  const goLabel = $("go").firstElementChild; const old = goLabel.textContent; goLabel.textContent = t("scanning");
+  const sp = h("span", "spin"); $("go").prepend(sp); $("msg").textContent = "";
+  try {
+    const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const json = await res.json(); if (!res.ok) throw new Error(typeof json.detail === "string" ? json.detail : res.statusText);
+    const errs = json.sources.filter((s) => s.error); if (errs.length) $("msg").textContent = errs.map((s) => `${s.name}: ${s.error}`).join("  |  ");
+    render(json); document.getElementById("overview").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) { $("msg").textContent = e.message; }
+  finally { btns.forEach((b) => (b.disabled = false)); sp.remove(); goLabel.textContent = old; }
+}
+
+$("lang").onclick = () => { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("raqib-lang", lang); applyLang(); };
+$("go").onclick = () => { const targets = $("targets").value.split(/[\n,]+/).map((x) => x.trim()).filter(Boolean); if (targets.length) call("/api/scan", { targets }); else $("targets").focus(); };
+$("targets").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };
+$("demo").onclick = $("demo2").onclick = () => call("/api/demo");
+$("print").onclick = () => { document.querySelectorAll("details").forEach((d) => (d.open = true)); window.print(); };
+
+applyLang();
+if (embedded) {
+  $("scanbar").classList.add("hidden"); $("print").classList.remove("hidden");
+  render(JSON.parse(embedded.textContent), false);
+} else {
+
+  fetch("/api/last").then((r) => (r.ok ? r.json() : null)).then((r) => r && render(r, false)).catch(() => {});
+}
+</script>
+</body>
+</html>
