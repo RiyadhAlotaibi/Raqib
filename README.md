@@ -11,49 +11,53 @@
   <img src="https://img.shields.io/badge/license-MIT-C8F58A?style=flat-square&labelColor=0C120E" alt="MIT license"/>
 </p>
 
-**Raqib** (Arabic for *observer*) scans your databases, exports and logs, finds where personal data lives, and measures how exposed it is against the **Saudi Personal Data Protection Law (PDPL)**, the **NCA Essential Cybersecurity Controls** and **PCI DSS**. Every finding comes with evidence, the controls it affects, and a concrete fix, in English and Arabic.
+<div dir="rtl">
 
-It is built for the question every Saudi company now has to answer: *where are our customers' national IDs, IBANs, cards and health records, and who can read them?*
+يفحص **Raqib** (من الكلمة العربية *رقيب*) قواعد بياناتك وملفات التصدير والسجلات، ويحدد أين توجد البيانات الشخصية، ويقيس مدى انكشافها وفق **نظام حماية البيانات الشخصية السعودي (PDPL)** و**الضوابط الأساسية للأمن السيبراني (NCA ECC)** و**PCI DSS**. ومع كل ملاحظة أدلتها، والضوابط التي تمسها، وإصلاح عملي محدد، بالعربية والإنجليزية.
 
-<p align="center">
-  <img src="docs/overview.jpg" width="94%" alt="Raqib dashboard overview"/>
-</p>
-
-## Why Raqib
-
-- **Built for Saudi data.** National ID and Iqama numbers are validated with their checksum, IBANs with mod-97, cards with Luhn, and mobile numbers in every local format. Column names are understood in Arabic and English (`رقم_الهوية`, `الجوال`, `iqama_number`).
-- **Content beats names.** A column called `ref_code` full of valid national IDs is still found. Random digits are not reported, because detectors validate what they match.
-- **Finds leaks in free text.** IDs, phones, cards and IBANs hidden inside support tickets, notes and log lines are found and counted.
-- **Compliance, not just discovery.** Ten automated checks turn the inventory into findings mapped to PDPL, NCA ECC and PCI DSS controls, with a privacy score and per-framework coverage.
-- **Safe test data.** `raqib mask` writes a pseudonymised copy of a database for development: fake values keep their format and checksums, and the same input always maps to the same fake value, so joins still work.
-- **Your data stays with you.** Raqib runs on your machine, samples rows instead of copying tables, never prints a full value (everything is redacted), and hides passwords in connection strings.
-
-## What it checks
-
-| Severity | Check | Mapped to |
-|:---|:---|:---|
-| Critical | Passwords stored in plain text | PDPL Security, NCA ECC 2-2, 2-8, PCI DSS Req. 8 |
-| Critical | Full payment card numbers stored | PDPL Security, NCA ECC 2-8, PCI DSS Req. 3 |
-| High | National ID and Iqama numbers in clear text | PDPL Security, NCA ECC 2-7 |
-| High | Bank account numbers (IBAN) in clear text | PDPL Security, NCA ECC 2-7 |
-| High | Health data with no recorded consent | PDPL Sensitive data, NCA ECC 2-7 |
-| High | Personal data leaking into logs and free text | PDPL Minimisation, NCA ECC 2-12 |
-| High | Personal data in exported files | PDPL Minimisation, NCA ECC 2-7 |
-| Medium | Personal data kept past the retention period | PDPL Retention, NCA ECC 2-7 |
-| Medium | Identifiers copied across many places | PDPL Minimisation |
-| Medium | Database file not encrypted at rest | PDPL Security, NCA ECC 2-8 |
-
-Controls that cannot be verified from data alone (breach notification, transfers outside the Kingdom, data subject rights, backups) are listed as **manual**, so the report shows exactly what still needs evidence.
-
-### Personal data it recognises
-
-National ID / Iqama, passport, full name, date of birth, mobile number, email, address, IBAN, payment card, salary, health data, passwords and IP addresses.
+الهدف منه الإجابة عن سؤال صار على كل شركة سعودية أن تجيب عنه اليوم: *أين توجد أرقام الهوية الوطنية لعملائنا، وأرقام IBAN، والبطاقات، والسجلات الصحية، ومن يستطيع قراءتها؟*
 
 <p align="center">
-  <img src="docs/datamap.jpg" width="94%" alt="Data map: which dataset holds which kind of personal data"/>
+  <img src="docs/overview.jpg" width="94%" alt="نظرة عامة على لوحة متابعة Raqib"/>
 </p>
 
-## Quick start
+## لماذا Raqib
+
+- **مصمم للبيانات السعودية.** يتحقق من رقم الهوية الوطنية ورقم الإقامة بخانة التحقق (checksum)، ومن أرقام IBAN بخوارزمية mod-97، ومن البطاقات بخوارزمية Luhn، ومن أرقام الجوال بكل صيغها المحلية. ويفهم أسماء الأعمدة بالعربية والإنجليزية (`رقم_الهوية`، `الجوال`، `iqama_number`).
+- **المحتوى أهم من الاسم.** إذا امتلأ عمود اسمه `ref_code` بأرقام هوية وطنية صحيحة، فسيجده Raqib رغم اسمه. ولا يبلّغ عن الأرقام العشوائية، لأن أدوات الكشف تتحقق من صحة كل ما تطابقه.
+- **يكشف التسريبات في النصوص الحرة.** يعثر على أرقام الهوية والجوال والبطاقات وIBAN المخفية داخل تذاكر الدعم وحقول الملاحظات وأسطر السجلات، ويحصيها.
+- **امتثال، لا مجرد اكتشاف.** عشرة فحوص آلية تحوّل جرد البيانات إلى ملاحظات مرتبطة بضوابط PDPL وNCA ECC وPCI DSS، مع درجة للخصوصية ونسبة تغطية لكل إطار.
+- **بيانات اختبار آمنة.** ينشئ الأمر `raqib mask` نسخة من قاعدة البيانات ببيانات مستعارة (pseudonymised) لأغراض التطوير: تحتفظ القيم الوهمية بصيغتها وتبقى خانات التحقق فيها صحيحة، والقيمة الأصلية نفسها تتحول دائما إلى القيمة الوهمية نفسها، فتظل عمليات join تعمل.
+- **بياناتك تبقى عندك.** يعمل Raqib على جهازك، ويأخذ عينات من الصفوف بدل نسخ الجداول، ولا يطبع أي قيمة كاملة أبدا (كل القيم تظهر محجوبة)، ويخفي كلمات المرور في سلاسل الاتصال.
+
+## ما يفحصه Raqib
+
+| الخطورة | الفحص | الضوابط المرتبطة |
+|---:|---:|---:|
+| حرجة | كلمات مرور مخزنة بنص واضح | PDPL Security، NCA ECC 2-2، 2-8، PCI DSS Req. 8 |
+| حرجة | أرقام بطاقات دفع كاملة مخزنة | PDPL Security، NCA ECC 2-8، PCI DSS Req. 3 |
+| عالية | أرقام الهوية الوطنية والإقامة بنص واضح | PDPL Security، NCA ECC 2-7 |
+| عالية | أرقام الحسابات البنكية (IBAN) بنص واضح | PDPL Security، NCA ECC 2-7 |
+| عالية | بيانات صحية دون موافقة مسجلة | PDPL Sensitive data، NCA ECC 2-7 |
+| عالية | بيانات شخصية تتسرب إلى السجلات والنصوص الحرة | PDPL Minimisation، NCA ECC 2-12 |
+| عالية | بيانات شخصية في ملفات مصدّرة | PDPL Minimisation، NCA ECC 2-7 |
+| متوسطة | بيانات شخصية محفوظة بعد انتهاء مدة الاحتفاظ | PDPL Retention، NCA ECC 2-7 |
+| متوسطة | معرّفات منسوخة في أماكن كثيرة | PDPL Minimisation |
+| متوسطة | ملف قاعدة البيانات غير مشفّر أثناء التخزين | PDPL Security، NCA ECC 2-8 |
+
+أما الضوابط التي لا يمكن التحقق منها من البيانات وحدها (الإبلاغ عن التسريبات، ونقل البيانات خارج المملكة، وحقوق صاحب البيانات، والنسخ الاحتياطية) فتظهر بحالة **يدوي**، وبذلك يبين التقرير بالضبط ما الذي لا يزال يحتاج إلى أدلة.
+
+### البيانات الشخصية التي يتعرف عليها
+
+رقم الهوية الوطنية / الإقامة، وجواز السفر، والاسم الكامل، وتاريخ الميلاد، ورقم الجوال، والبريد الإلكتروني، والعنوان، ورقم IBAN، وبطاقة الدفع، والراتب، والبيانات الصحية، وكلمات المرور، وعناوين IP.
+
+<p align="center">
+  <img src="docs/datamap.jpg" width="94%" alt="خريطة البيانات: أي مجموعة بيانات تحتوي على أي نوع من البيانات الشخصية"/>
+</p>
+
+## البدء السريع
+
+</div>
 
 ```bash
 git clone https://github.com/RiyadhAlotaibi/Raqib.git
@@ -66,9 +70,13 @@ raqib demo                         # builds a fictional company with planted pro
 raqib serve                        # dashboard on http://127.0.0.1:8000
 ```
 
-The demo company is entirely fake: every name, ID, IBAN and card is randomly generated.
+<div dir="rtl">
 
-### Scanning your own data
+الشركة التجريبية وهمية بالكامل: كل الأسماء وأرقام الهوية وأرقام IBAN والبطاقات مولّدة عشوائيا.
+
+### فحص بياناتك
+
+</div>
 
 ```bash
 raqib scan ./customers.db ./exports ./logs
@@ -76,65 +84,77 @@ raqib scan "postgresql+psycopg://readonly@db.internal/crm"   # pip install -e ".
 raqib scan "mysql+pymysql://readonly@db.internal/shop"       # pip install -e ".[mysql]"
 ```
 
-Any database SQLAlchemy supports works. Use a **read-only** account: Raqib only runs `SELECT` statements.
+<div dir="rtl">
 
-| Option | Purpose |
-|:---|:---|
-| `--sample 500` | Rows sampled per table |
-| `--retention-years 5` | Retention period used by the retention check |
-| `--html report.html` | Standalone report you can email or archive (works offline) |
-| `--json result.json` | Full machine-readable result (`-` for stdout) |
-| `--fail-on high` | Exit with code 2 when a finding at that severity exists |
+يعمل Raqib مع أي قاعدة بيانات يدعمها SQLAlchemy. استخدم حسابا **للقراءة فقط**، إذ لا ينفذ Raqib إلا عبارات `SELECT`.
 
-### In CI
+| الخيار | الغرض |
+|---:|---:|
+| <span dir="ltr">`--sample 500`</span> | عدد الصفوف التي تؤخذ عينة من كل جدول |
+| <span dir="ltr">`--retention-years 5`</span> | مدة الاحتفاظ التي يعتمدها فحص الاحتفاظ |
+| <span dir="ltr">`--html report.html`</span> | تقرير مستقل يمكنك إرساله بالبريد أو أرشفته (يعمل دون اتصال بالإنترنت) |
+| <span dir="ltr">`--json result.json`</span> | النتيجة الكاملة بصيغة تقرؤها البرامج (`-` للإخراج إلى stdout) |
+| <span dir="ltr">`--fail-on high`</span> | الخروج برمز 2 عند وجود ملاحظة بهذه الخطورة |
+
+### في CI
+
+</div>
 
 ```yaml
 - run: pip install git+https://github.com/RiyadhAlotaibi/Raqib.git
 - run: raqib scan ./fixtures ./exports --fail-on high --html raqib-report.html
 ```
 
-A pull request that adds a CSV of real customer data, or a fixture with real card numbers, fails the build.
+<div dir="rtl">
 
-### Masked copies for development
+أي pull request يضيف ملف CSV فيه بيانات عملاء حقيقية، أو fixture فيه أرقام بطاقات حقيقية، يتسبب في فشل البناء.
+
+### نسخ مقنّعة للتطوير
+
+</div>
 
 ```bash
 raqib mask production.db dev.db --secret "$MASK_KEY"
 ```
 
-| Data | Becomes |
-|:---|:---|
-| National ID / Iqama | Another valid-looking ID with the same first digit |
-| IBAN, card, mobile, email | Fake values in the same format that pass the same checks |
-| Names | `Person 48213` |
-| Date of birth | Year only |
-| Salary | Rounded to the nearest 5,000 |
-| Health data, addresses, passwords | Removed |
-| Free text | Personal data inside the sentence is replaced, the rest is kept |
+<div dir="rtl">
 
-## Bilingual dashboard
+| البيانات | تصبح |
+|---:|---:|
+| رقم الهوية الوطنية / الإقامة | رقم آخر يبدو صحيحا، ويبدأ بالخانة نفسها |
+| IBAN، البطاقة، الجوال، البريد الإلكتروني | قيم وهمية بالصيغة نفسها تجتاز الفحوص نفسها |
+| الأسماء | `Person 48213` |
+| تاريخ الميلاد | السنة فقط |
+| الراتب | مقرّب إلى أقرب 5,000 |
+| البيانات الصحية، العناوين، كلمات المرور | محذوفة |
+| النص الحر | تستبدل البيانات الشخصية داخل الجملة، ويبقى باقي النص كما هو |
 
-Every screen, finding and fix is available in Arabic with a full right-to-left layout. Switch with one click, or open a report with `?lang=ar`.
+## لوحة متابعة بلغتين
+
+كل شاشة وملاحظة وإصلاح متاح بالعربية، بتخطيط كامل من اليمين إلى اليسار. بدّل اللغة بنقرة واحدة، أو افتح التقرير بإضافة <span dir="ltr">`?lang=ar`</span> إلى رابطه.
 
 <p align="center">
-  <img src="docs/arabic.jpg" width="94%" alt="Raqib dashboard in Arabic"/>
+  <img src="docs/arabic.jpg" width="94%" alt="لوحة متابعة Raqib بالعربية"/>
 </p>
 
 <p align="center">
-  <img src="docs/controls.jpg" width="94%" alt="Controls by framework"/>
+  <img src="docs/controls.jpg" width="94%" alt="الضوابط حسب الإطار"/>
 </p>
 
-## REST API
+## واجهة REST API
 
-| Method | Endpoint | Description |
-|:---|:---|:---|
-| `POST` | `/api/scan` | `{"targets": [...], "sample": 500, "retention_years": 5}` |
-| `POST` | `/api/demo` | Build the demo company and scan it |
-| `GET` | `/api/last` | The latest result |
-| `GET` | `/report.html` | Download the latest result as a standalone report |
+| الطريقة | المسار | الوصف |
+|---:|---:|---:|
+| `POST` | <span dir="ltr">`/api/scan`</span> | <span dir="ltr">`{"targets": [...], "sample": 500, "retention_years": 5}`</span> |
+| `POST` | <span dir="ltr">`/api/demo`</span> | إنشاء الشركة التجريبية وفحصها |
+| `GET` | <span dir="ltr">`/api/last`</span> | آخر نتيجة |
+| `GET` | <span dir="ltr">`/report.html`</span> | تنزيل آخر نتيجة كتقرير مستقل |
 
-Scans are accepted only from the local machine. To serve a team, put Raqib behind your own authentication and set `RAQIB_ALLOW_REMOTE=1`.
+لا يقبل Raqib طلبات الفحص إلا من الجهاز المحلي. ولإتاحته لفريق، ضعه خلف نظام المصادقة الخاص بك واضبط `RAQIB_ALLOW_REMOTE=1`.
 
-## How it works
+## كيف يعمل
+
+</div>
 
 ```text
 targets --> sources.py      read tables and files, sample rows, find the oldest record dates
@@ -144,27 +164,31 @@ targets --> sources.py      read tables and files, sample rows, find the oldest 
             mask.py         deterministic, format-preserving pseudonymisation for SQLite
 ```
 
-The score starts at 100 and each finding removes a share of what is left (critical 20%, high 10%, medium 5%), so it separates bad from very bad instead of bottoming out at zero.
+<div dir="rtl">
 
-## Important
+تبدأ الدرجة من 100، وكل ملاحظة تخصم نسبة مما تبقى منها (الحرجة 20%، والعالية 10%، والمتوسطة 5%)، وبذلك تفرّق الدرجة بين السيئ والسيئ جدا بدل أن تهبط إلى الصفر.
 
-Raqib's mapping to PDPL, NCA ECC and PCI DSS is engineering guidance to help you prioritise work. It is not legal advice and does not replace an assessment by a qualified compliance professional. Control names for PDPL are descriptive labels, not article numbers. NCA control references follow ECC-1:2018 numbering.
+## تنبيه مهم
 
-## Roadmap
+ما يقدمه Raqib من ربط بضوابط PDPL وNCA ECC وPCI DSS إرشاد هندسي يساعدك على ترتيب أولويات العمل. وهو ليس استشارة قانونية، ولا يغني عن تقييم يجريه مختص مؤهل في الامتثال. وأسماء ضوابط PDPL تسميات وصفية، وليست أرقام مواد. أما مراجع ضوابط NCA فتتبع ترقيم ECC-1:2018.
 
-- PostgreSQL and MySQL posture checks (roles, grants, TLS, row-level security)
-- MongoDB and S3 sources
-- Scheduled scans with trend history
-- Masking for PostgreSQL and MySQL
+## خارطة الطريق
 
-## Author
+- فحوص للوضع الأمني في PostgreSQL وMySQL (الأدوار، والصلاحيات، وTLS، وrow-level security)
+- مصادر MongoDB وS3
+- فحوص مجدولة مع سجل يبين تطور النتائج
+- تقنيع البيانات في PostgreSQL وMySQL
 
-**Riyadh Alotaibi**, IT expert, AI specialist and database engineer based in Riyadh, Saudi Arabia.
+## المؤلف
+
+من تطوير **Riyadh Alotaibi**، خبير تقنية معلومات ومتخصص في الذكاء الاصطناعي ومهندس قواعد بيانات، مقيم في الرياض بالمملكة العربية السعودية.
 
 [![GitHub](https://img.shields.io/badge/GitHub-RiyadhAlotaibi-C8F58A?style=flat-square&labelColor=0C120E&logo=github&logoColor=C8F58A)](https://github.com/RiyadhAlotaibi)
 
-If you use Raqib in your work or build on it, please keep the copyright notice and credit the original author.
+إذا استخدمت Raqib في عملك أو بنيت عليه، فاحتفظ من فضلك بإشعار حقوق النشر واذكر المؤلف الأصلي.
 
-## License
+## الترخيص
 
-Copyright (c) 2026 Riyadh Alotaibi. Released under the [MIT License](LICENSE).
+حقوق النشر: Copyright (c) 2026 Riyadh Alotaibi. والمشروع منشور بموجب [MIT License](LICENSE).
+
+</div>
